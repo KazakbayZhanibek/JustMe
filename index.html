@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мир Жана</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+    <style>
+        body {
+          font-family: "Caveat", cursive;
+          color: silver;
+          background: #3D4059;
+          font-size: 16px;
+          margin: 0;
+          padding-top: 50px;
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        /* ШАПКА */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 60px;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(54,58,87,0);   /* прозрачная */
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: white;
+            padding: 0 20px;
+            transition: background 0.4s ease;
+        }
+
+        header.scrolled {
+            background: rgba(54,58,87,0.7);
+        }
+
+        header h1 {
+          margin: 0;
+          font-size: 22px;
+        }
+
+        header nav {
+          display: flex;
+          gap: 10px;
+        }
+
+        header nav a {
+          color: white;
+          text-decoration: none;
+          padding: 6px 12px;
+          border-radius: 5px;
+          font-size: 16px;
+          font-weight: 700;
+        }
+
+        header nav a:hover {
+          background: rgba(255,255,255,0.15);
+        }
+
+        /* ГЛАВНАЯ */
+        #home {
+          position: relative;
+          min-height: calc(100vh - 50px);
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+          color: white;
+          overflow: hidden;
+
+          background-image: url("logo.jpg");
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+        }
+
+        #home::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background:
+            linear-gradient(to top,
+              rgba(61,64,89,1) 0%,
+              rgba(61,64,89,0.9) 15%,
+              rgba(61,64,89,0.5) 35%,
+              rgba(61,64,89,0.0) 55%
+            ),
+            radial-gradient(
+              circle at center,
+              rgba(61,64,89,0.0) 45%,
+              rgba(61,64,89,0.4) 70%,
+              rgba(61,64,89,0.9) 100%
+            );
+          pointer-events: none;
+        }
+
+        #home > * {
+          position: relative;
+          z-index: 1;
+        }
+
+        #home h3 {
+          font-size: 38px;
+          animation: fade-down 1s ease forwards;
+        }
+
+        #home p {
+          max-width: 600px;
+          font-size: 22px;
+          margin-top: 10px;
+          opacity: 0;
+          animation: fade-up 1.2s ease forwards;
+          animation-delay: 0.2s;
+        }
+
+        /* Стекло */
+        .glass-box {
+          background: rgba(54,58,87,0.6);
+          backdrop-filter: blur(6px);
+          -webkit-backdrop-filter: blur(6px);
+          border-radius: 16px;
+          box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        section {
+          color: white;
+        }
+
+        /* ОБО МНЕ */
+        #about {
+          min-height: 100vh;
+          padding: 80px 20px 60px;
+          text-align: center;
+        }
+
+        #about > h1 {
+          margin: 0 0 40px;
+          font-size: 32px;
+        }
+
+        .about-box {
+          max-width: 900px;
+          margin: 0 auto;
+          padding: 30px 40px;
+        }
+
+        .about-box h2 {
+          font-size: 22px;
+          line-height: 1.7;
+          margin: 0;
+        }
+
+        /* КТО ЗА ЭТИМ САЙТОМ */
+        #whoami {
+          min-height: 100vh;
+          padding: 80px 20px 60px;
+          text-align: center;
+        }
+
+        .whoami-text {
+          margin-bottom: 40px;
+        }
+
+        .whoami-text h1 {
+          font-size: 30px;
+          margin: 0;
+        }
+
+        /* ПРОЕКТЫ */
+        #projects {
+          min-height: 100vh;
+          padding: 80px 20px 60px;
+          text-align: center;
+        }
+
+        #projects h1 {
+          margin-bottom: 40px;
+          font-size: 30px;
+        }
+
+        .project-card {
+          padding: 25px 22px;
+          transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+          cursor: default;
+        }
+
+        .project-card:hover {
+          transform: translateY(-6px) scale(1.01);
+          box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+          background: rgba(54,58,87,0.8);
+        }
+
+        .project-title {
+          font-size: 22px;
+          margin-bottom: 8px;
+        }
+
+        .project-sub {
+          font-size: 18px;
+          opacity: 0.85;
+          margin-bottom: 6px;
+        }
+
+        .project-link {
+          font-size: 18px;
+          text-decoration: underline;
+          opacity: 0.9;
+        }
+
+        /* ЦИТАТА */
+        #quote {
+          padding: 60px 20px;
+          text-align: center;
+        }
+
+        #quote p {
+          max-width: 700px;
+          margin: 0 auto;
+          font-size: 26px;
+          opacity: 0.9;
+        }
+
+        /* СОЦСЕТИ */
+        #social {
+          padding: 80px 20px 60px;
+          text-align: center;
+        }
+
+        #social h1 {
+          margin-bottom: 30px;
+          font-size: 28px;
+        }
+
+        .social-card {
+          padding: 20px;
+          font-size: 20px;
+          transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        .social-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 8px 35px rgba(0,0,0,0.5);
+          background: rgba(54,58,87,0.8);
+        }
+
+        .social-card a {
+          color: #ffffff;
+          text-decoration: none;
+        }
+
+        .social-name {
+          font-size: 22px;
+          margin-bottom: 4px;
+        }
+
+        .social-desc {
+          font-size: 18px;
+          opacity: 0.8;
+        }
+
+        /* КОНТАКТЫ */
+        #contact {
+          padding: 80px 20px 60px;
+          text-align: center;
+        }
+
+        #contact h1 {
+          font-size: 28px;
+          margin-bottom: 20px;
+        }
+
+        #contact p {
+          font-size: 20px;
+          margin-bottom: 30px;
+        }
+
+        .contact-box {
+          max-width: 600px;
+          margin: 0 auto;
+          padding: 20px 25px;
+          font-size: 20px;
+        }
+
+        .contact-box a {
+          color: #ffffff;
+          text-decoration: underline;
+        }
+
+        footer {
+          text-align: center;
+          color: rgba(255,255,255,0.5);
+          padding: 20px 0 30px;
+          font-size: 16px;
+        }
+
+        /* АНИМАЦИИ ПОЯВЛЕНИЯ */
+        .reveal {
+          opacity: 0;
+          transform: translateY(20px);
+          transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        @keyframes fade-up {
+          from { opacity: 0; transform: translateY(20px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fade-down {
+          from { opacity: 0; transform: translateY(-20px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* АДАПТИВ */
+        @media (max-width: 576px) {
+          header h1 {
+            font-size: 18px;
+          }
+          header nav a {
+            font-size: 14px;
+            padding: 4px 8px;
+          }
+          #home h3 {
+            font-size: 30px;
+          }
+          #home p {
+            font-size: 18px;
+          }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Мир Жана</h1>
+        <nav>
+            <a href="#home">Главная</a>
+            <a href="#about">Обо мне</a>
+            <a href="#projects">Миры</a>
+            <a href="#social">Сети</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h3>Самый настоящий «Я»</h3>
+        <p>
+            Этот сайт — как ночной город без людей: огни горят, тишина вокруг,
+            и где‑то в глубине окна кто‑то аккуратно пишет код.
+        </p>
+    </section>
+
+    <section id="about">
+        <h1>Кто я?</h1>
+        <div class="about-box glass-box reveal">
+            <h2>
+                Днём — обычные дела, учеба, люди, шум. Ночью — другой мир: тёмный фон,
+                мягкий свет монитора и строки кода, из которых можно собрать что угодно.
+                Больше всего мне нравится момент, когда пустая страница начинает дышать:
+                появляются первые блоки, шрифты становятся на свои места, и вдруг перед тобой уже не просто макет, а маленький мир со своим настроением.
+            </h2>
+        </div>
+    </section>
+
+    <section id="whoami">
+        <div class="whoami-text">
+            <h1>Кто за этим сайтом?</h1>
+        </div>
+        <div class="container text-center">
+            <div class="row g-4">
+                <div class="col-12 col-md-6">
+                    <div class="about-box glass-box reveal">
+                        Меня зовут Жан. Я начинающий веб‑разработчик, который больше всего ценит в интерфейсах не шум и эффектность, а честность и атмосферу.
+                        Не люблю, когда сайт кричит на пользователя. Гораздо интереснее, когда он просто тихо приглашает остаться.
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="about-box glass-box reveal">
+                        Вёрстка для меня — это способ собрать из хаоса аккуратную картинку, где каждая деталь имеет смысл:
+                        от отступа между строками до лёгкого свечения кнопки при наведении. 
+                        Если элемент не добавляет настроения, он здесь лишний.
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="about-box glass-box reveal">
+                        Сейчас мой стек — HTML, CSS и Bootstrap. Я учусь делать адаптивные, чистые страницы, 
+                        экспериментирую с JavaScript и эффектом «мутного стекла», как на этом сайте:
+                        когда фон вроде видно, но он остаётся немного загадочным.
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="about-box glass-box reveal">
+                        Этот сайт — отправная точка. Дальше здесь будут появляться проекты, в которых будет больше смелости,
+                        больше экспериментов и, надеюсь, больше тех, кто чувствует себя комфортно в таких тихих тёмных пространствах.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h1>Фрагменты моего мира</h1>
+        <div class="container text-center">
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <div class="project-card glass-box reveal">
+                        <div class="project-title">Этот сайт</div>
+                        <div class="project-sub">
+                            Тёмный фон, прозрачные блоки, минимум лишнего и немного ночной меланхолии.
+                        </div>
+                        <div class="project-link">
+                            Начальная точка, с которой можно увидеть, как я чувствую вёрстку сейчас.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="project-card glass-box reveal">
+                        <div class="project-title">GitHub‑эксперименты</div>
+                        <div class="project-sub">
+                            Маленькие проекты, учебные работы и идеи, которые иногда выглядят сыро,
+                            но с каждым разом становятся аккуратнее и сложнее.
+                        </div>
+                        <a class="project-link" href="https://github.com/KazakbayZhanibek" target="_blank">
+                            Заглянуть на GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="project-card glass-box reveal">
+                        <div class="project-title">Будущие страницы</div>
+                        <div class="project-sub">
+                            Здесь появятся лендинги, личные страницы и, возможно, чей‑то проект,
+                            который начнётся с фразы: «Слушай, а давай сделаем...».
+                        </div>
+                        <div class="project-link">
+                            Это место специально оставлено свободным — вдруг идея будет именно твоя.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quote">
+        <p class="reveal">
+            Некоторые сайты делают ради кликов и цифр. Этот — для тех, кто умеет ценить тишину, 
+            мягкий свет экрана и ощущение, что за красивой страницей стоит живой человек.
+        </p>
+    </section>
+
+    <section id="social">
+        <h1 class="reveal">Если хочется посмотреть глубже</h1>
+        <div class="container text-center">
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <div class="social-card glass-box reveal">
+                        <div class="social-name">GitHub</div>
+                        <div class="social-desc">
+                            Здесь живут мои репозитории: от самых первых попыток до тех работ,
+                            которыми уже не стыдно делиться.
+                        </div>
+                        <a href="https://github.com/KazakbayZhanibek" target="_blank">
+                            github.com/KazakbayZhanibek
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="social-card glass-box reveal">
+                        <div class="social-name">Instagram</div>
+                        <div class="social-desc">
+                            Фрагменты жизни между кодом: люди, города, мысли, которые тоже влияют на то, 
+                            какими становятся мои сайты.
+                        </div>
+                        <a href="https://www.instagram.com/kazakbay_jan/" target="_blank">
+                            @kazakbay_jan
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="social-card glass-box reveal">
+                        <div class="social-name">Telegram‑канал</div>
+                        <div class="social-desc">
+                            Место для идей, наблюдений и заметок — иногда хаотичных, 
+                            но от этого ещё более честных.
+                        </div>
+                        <a href="https://t.me/mecchtatel_official" target="_blank">
+                            @mecchtatel_official
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h1 class="reveal">Если хочется написать</h1>
+        <p class="reveal">
+            Повод может быть любым: от серьёзного предложения до простого «мне зашёл твой сайт».
+            Иногда одно сообщение запускает целый новый проект.
+        </p>
+        <div class="contact-box glass-box reveal">
+            <div>Email: <a href="mailto:janibekkaz3@gmail.com">janibekkaz3@gmail.com</a></div>
+            <div>Telegram: <a href="https://t.me/mecchtatel_official" target="_blank">@mecchtatel_official</a></div>
+        </div>
+    </section>
+
+    <footer>
+        Сделано Жаном. Если ты дочитал до сюда — значит, мы с тобой чувствуем ночной интернет одинаково.
+    </footer>
+
+    <script>
+        // фон шапки при скролле
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // reveal-анимации
+            const reveals = document.querySelectorAll('.reveal');
+            const triggerBottom = window.innerHeight * 0.85;
+
+            reveals.forEach(box => {
+                const boxTop = box.getBoundingClientRect().top;
+                if (boxTop < triggerBottom) {
+                    box.classList.add('visible');
+                }
+            });
+        });
+
+        // запуск reveal при загрузке (если блоки уже в зоне видимости)
+        window.addEventListener('load', () => {
+            const event = new Event('scroll');
+            window.dispatchEvent(event);
+        });
+    </script>
+</body>
+</html>
